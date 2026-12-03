@@ -17,6 +17,7 @@ The page has six sections: Listen, Reel, Blue Series, Journal, About, and Contac
 ## Features
 
 - Responsive editorial layout
+- Track titles link to the song on Spotify
 - Custom tracklist player: one row per song with cover, play button, seekable waveform, and running time
 - Waveforms drawn from the measured loudness of each track, redrawn to fit the available width
 - Continuous playback: one track at a time, rolling on to the next when a song ends
@@ -80,7 +81,7 @@ The form in the Contact section posts to Web3Forms, which forwards each message 
 
 ## Analytics
 
-GoatCounter counts page views without cookies. On top of that, `index.html` sends anonymous events: `play-<song>` and `finished-<song>` (once per song per visit), `click-<site>` for links that leave the site, and `contact-sent`. The short link `tashitash.com/spotify` counts itself as a page view before forwarding. Opening `https://tashitash.com/#toggle-goatcounter` once in a browser excludes that browser from the statistics.
+GoatCounter counts page views without cookies. On top of that, `index.html` sends anonymous events: `play-<song>` and `finished-<song>` (once per song per visit), `click-<site>` for links that leave the site (plus `click-spotify-<song>` when a track title is clicked), and `contact-sent`. The short link `tashitash.com/spotify` counts itself as a page view before forwarding. Opening `https://tashitash.com/#toggle-goatcounter` once in a browser excludes that browser from the statistics.
 
 ## Deployment
 
