@@ -1019,6 +1019,8 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
+      cursor: pointer;                              /* iOS only sends taps on the backdrop when it looks clickable */
+      -webkit-tap-highlight-color: transparent;
     }
 
     .lightbox.open { opacity: 1; pointer-events: auto; }
@@ -1891,7 +1893,8 @@
         rlb.querySelector('.lb-prev').addEventListener('click', function () { rlbStep(-1); });
         rlb.querySelector('.lb-next').addEventListener('click', function () { rlbStep(1); });
 
-        rlb.addEventListener('click', function (e) { if (e.target === rlb) rlbClose(); });
+        /* a click anywhere except the clip or a button closes it */
+        rlb.addEventListener('click', function (e) { if (!e.target.closest('video, button')) rlbClose(); });
 
         rlbVideo.addEventListener('ended', function () { rlbStep(1); });
 
@@ -2042,8 +2045,9 @@
         lb.querySelector('.lb-prev').addEventListener('click', function () { step(-1); });
         lb.querySelector('.lb-next').addEventListener('click', function () { step(1); });
 
+        /* a click anywhere except the photo or a button closes it */
         lb.addEventListener('click', function (e) {
-          if (e.target === lb) closeLb();
+          if (!e.target.closest('img, button')) closeLb();
         });
 
         document.addEventListener('keydown', function (e) {
